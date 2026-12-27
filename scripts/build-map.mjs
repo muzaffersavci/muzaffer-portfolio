@@ -1,6 +1,6 @@
 // Gezi haritasını üretir: node scripts/build-map.mjs  ->  src/data/map.json
 import { readFileSync, writeFileSync } from 'node:fs'
-import { geoMercator, geoPath } from 'd3-geo'
+import { geoContains, geoMercator, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 
 const W = 1000, H = 860
@@ -26,3 +26,15 @@ const points = {
 }
 writeFileSync(new URL('../src/data/map.json', import.meta.url), JSON.stringify({ w: W, h: H, land: land.join(''), marked, points }))
 console.log(Object.keys(marked), points)
+
+// Girişteki noktalı dünya: karaya düşen noktalar [boylam, enlem]
+const w110 = JSON.parse(readFileSync(new URL('../node_modules/world-atlas/land-110m.json', import.meta.url)))
+const landShape = feature(w110, w110.objects.land)
+const dots = []
+for (let i = 0, n = 6400; i < n; i++) {
+  const lat = Math.asin(1 - 2 * (i + 0.5) / n) * 180 / Math.PI
+  const lon = (i * 137.50776405) % 360 - 180
+  if (geoContains(landShape, [lon, lat])) dots.push(Math.round(lon), Math.round(lat))
+}
+writeFileSync(new URL('../src/data/globe.json', import.meta.url), JSON.stringify(dots))
+console.log('kara noktası', dots.length / 2)

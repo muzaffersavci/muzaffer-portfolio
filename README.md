@@ -45,7 +45,7 @@ Projeyi kendi bilgisayarınızda çalıştırmak isterseniz, aşağıdaki adıml
 ## 📂 Proje Yapısı
 
 *   `src/data/content.js`: Sitedeki bütün metinler (TR ve EN) ve bağlantılar. Güncellemeler için genelde yalnızca bu dosya yeter.
-*   `src/components`: Cümle çizimi, proje çizimleri ve gezi haritası.
+*   `src/components`: Giriş animasyonu, proje çizimleri ve gezi haritası.
 *   `scripts/build-map.mjs`: Gezi haritasını üretir. Yeni ülke eklemek için burayı ve `content.js` dosyasını güncelleyip `node scripts/build-map.mjs` çalıştır.
 *   `public/cv.pdf`: İndirilen CV.
 

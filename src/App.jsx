@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { content, links } from './data/content'
-import SentenceFigure from './components/SentenceFigure'
+import Particles from './components/Particles'
 import TravelMap from './components/TravelMap'
-import { Clock, Football, Mood, Scheduler } from './components/Visuals'
+import { Clock, Football, Scheduler } from './components/Visuals'
 import { Alaz, Schema } from './components/Art'
 
 const read = (k) => { try { return localStorage.getItem(k) } catch { return null } }
@@ -74,7 +74,6 @@ function Projects({ p, lang }) {
     </div>
     <div className="track" ref={track} onScroll={update} tabIndex="0" role="region" aria-label={p.title}>
       <Card id="c-alaz" c={p.alaz}><Alaz /></Card>
-      <Card id="c-mood" c={p.mood} after={<Out href={links.moodify}>{p.mood.link}</Out>}><Mood /></Card>
       <Card id="c-foot" c={p.foot}><Football /></Card>
       <Card id="c-db" c={p.db} after={<small>{p.db.note}</small>}><Schema t={p.db} /></Card>
       <Card id="c-os" c={p.os}><Scheduler t={p.os} lang={lang} /></Card>
@@ -108,7 +107,7 @@ export default function App() {
             <p className="lead">{t.hero.text}</p>
             <p className="row"><a className="btn" href={links.cv} download="Muzaffer-Savcioglu-CV.pdf">{t.hero.cv}</a><a className="btn line" href="#iletisim">{t.hero.contact}</a></p>
           </div>
-          <SentenceFigure t={t.figure} lang={lang} />
+          <Particles t={t.figure} />
         </section>
 
         <section className="band yan" id="projeler">

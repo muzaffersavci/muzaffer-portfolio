@@ -3,17 +3,9 @@ export const links = {
   email: 'savcioglumuzaffer@gmail.com',
   github: 'https://github.com/muzaffersavci',
   linkedin: 'https://www.linkedin.com/in/muzaffersvc/',
-  moodify: 'https://huggingface.co/spaces/muzaffersavci/Moodify',
   yanitliyor: 'https://www.yanitliyor.com.tr',
   cv: '/cv.pdf',
 }
-
-// s: kelimenin tek başına duygusu. arc: anlamı değiştiren kelime -> etkilenen kelime.
-export const sentences = [
-  { words: [['Fena', 'neg'], ['değil', 'neg']], arcs: [[1, 0]], alone: 'neg', context: 'pos', en: 'Not bad' },
-  { words: [['Pek', ''], ['iyi', 'pos'], ['değil', 'neg']], arcs: [[2, 1], [0, 1]], alone: 'neu', context: 'neg', en: 'Not very good' },
-  { words: [['Hiç', 'neg'], ['sorun', 'neg'], ['yaşamadım', '']], arcs: [[2, 1], [0, 2]], alone: 'neg', context: 'pos', en: 'I had no problems at all' },
-]
 
 const tr = {
   nav: [['projeler', 'Projeler'], ['deneyim', 'Deneyim'], ['yetenekler', 'Yetenekler'], ['geziler', 'Geziler'], ['hakkimda', 'Hakkımda'], ['iletisim', 'İletişim']],
@@ -24,10 +16,8 @@ const tr = {
     cv: 'CV’yi indir', contact: 'İletişime geç',
   },
   figure: {
-    title: 'Makine bir cümleyi nasıl anlar?',
-    pick: 'Örnek cümle seç', alone: 'Kelime kelime bakınca', context: 'Bağlamla bakınca',
-    pos: 'Olumlu', neg: 'Olumsuz', neu: 'Kararsız',
-    note: 'Fikri anlatan temsili bir çizim. Gerçek model Moodify’da çalışıyor.', link: 'Moodify’ı dene',
+    alt: 'Noktalar sırayla sinir ağına, sohbet balonuna, kod işaretine ve İstanbul’dan altı ülkeye uzanan bir dünyaya dönüşüyor',
+    steps: ['Yapay zeka', 'LLM', 'Yazılım', 'Dünya'], pause: 'Animasyonu durdur', play: 'Animasyonu başlat',
   },
   yan: {
     title: 'Yanıtlıyor', sub: 'Yapay zeka destekli yorum yanıtlama platformu',
@@ -50,7 +40,6 @@ const tr = {
     title: 'Projeler', lead: 'Yapay zekadan algoritmalara, veritabanından Assembly’ye.', prev: 'Önceki projeler', next: 'Sonraki projeler',
     foot: { h: 'Futbol sahası yol analizi', tag: 'Algoritma Analizi', p: 'Top rakiplerden kaçarak kaleye ulaşıyor. A*, Dijkstra, BFS ve Gradyan İnişi’ni yol ve süre açısından karşılaştırdım.' },
     alaz: { h: 'ALAZ yangın müdahale sistemi', tag: 'Tech Istanbul birincilik ödülü', p: 'Orman yangınlarına yapay zeka destekli drone filosuyla erken müdahale eden sistemi ekip olarak tasarladık. Tech Istanbul İnovasyon Kampı’nda birinci olduk.' },
-    mood: { h: 'Moodify', tag: 'Python, BERT, PyTorch, Gradio', p: 'Türkçe metnin duygusunu BERT ile çözüp ruh haline uygun müzik öneriyor. “Fena değil” gibi ifadeleri bağlamıyla yorumluyor.', link: 'Uygulamayı aç' },
     os: { h: 'İşletim sistemleri algoritma analizi', tag: 'C++', p: 'SJF ve Round Robin zamanlamasını bekleme ve tamamlanma süreleriyle karşılaştıran bir analiz aracı.', wait: 'Ortalama bekleme' },
     clock: { h: 'Dijital sistem saati', tag: 'Assembly', p: 'Tarih, saat, dakika ve saniyeyi gerçek zamanlı gösteren, Assembly ile yazılmış bir saat.' },
     db: { h: 'RumeliCare klinik veritabanı', tag: 'MySQL, ER tasarımı', p: 'Klinik yönetimi için ER diyagramları, ilişkisel tablolar ve kapsamlı SQL sorguları.', t: ['Hasta', 'Randevu', 'Doktor', 'Reçete'], note: 'Temsili şema' },
@@ -96,10 +85,8 @@ const en = {
     cv: 'Download CV', contact: 'Get in touch',
   },
   figure: {
-    title: 'How does a machine read a sentence?',
-    pick: 'Choose an example sentence', alone: 'Word by word', context: 'In context',
-    pos: 'Positive', neg: 'Negative', neu: 'Undecided',
-    note: 'An illustration of the idea. The real model runs in Moodify.', link: 'Try Moodify',
+    alt: 'Dots turn into a neural network, a chat bubble, a code symbol, and a globe with routes from Istanbul to six countries',
+    steps: ['AI', 'LLM', 'Software', 'World'], pause: 'Pause animation', play: 'Play animation',
   },
   yan: {
     title: 'Yanıtlıyor', sub: 'AI-powered review response platform',
@@ -122,7 +109,6 @@ const en = {
     title: 'Projects', lead: 'From AI to algorithms, from databases to Assembly.', prev: 'Previous projects', next: 'Next projects',
     foot: { h: 'Football pitch pathfinding', tag: 'Algorithm Analysis', p: 'The ball reaches the goal while avoiding opponents. I compared A*, Dijkstra, BFS and Gradient Descent on path and time.' },
     alaz: { h: 'ALAZ fire response system', tag: 'First prize, Tech Istanbul', p: 'As a team we designed a system that responds early to forest fires with an AI-supported drone fleet. It won first prize at the Tech Istanbul Innovation Camp.' },
-    mood: { h: 'Moodify', tag: 'Python, BERT, PyTorch, Gradio', p: 'Reads the emotion in Turkish text with BERT and suggests music to match. It understands phrases like “fena değil” (not bad) in context.', link: 'Open the app' },
     os: { h: 'Operating systems algorithm analysis', tag: 'C++', p: 'An analysis tool comparing SJF and Round Robin scheduling by waiting and turnaround time.', wait: 'Average wait' },
     clock: { h: 'Digital system clock', tag: 'Assembly', p: 'A clock written in Assembly that shows the date, hours, minutes and seconds in real time.' },
     db: { h: 'RumeliCare clinic database', tag: 'MySQL, ER design', p: 'ER diagrams, relational tables and extensive SQL queries for running a clinic.', t: ['Patient', 'Visit', 'Doctor', 'Prescription'], note: 'Illustrative schema' },

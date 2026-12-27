@@ -61,7 +61,3 @@ export function Clock({ label }) {
   const date = [p(now.getDate()), p(now.getMonth() + 1), now.getFullYear()].join('.')
   return <div className="clock" role="img" aria-label={label}><Digits text={time} /><Digits text={date} /></div>
 }
-
-export const Mood = () => (
-  <div className="bars" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ height: `${Math.max(10, 55 + 40 * Math.sin(i * 1.7) * Math.cos(i / 4))}%` }} />)}</div>
-)
