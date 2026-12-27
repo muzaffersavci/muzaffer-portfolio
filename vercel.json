@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/hakkimda", "destination": "/#hakkimda", "permanent": false },
+    { "source": "/yetenekler", "destination": "/#yetenekler", "permanent": false },
+    { "source": "/projeler", "destination": "/#projeler", "permanent": false },
+    { "source": "/iletisim", "destination": "/#iletisim", "permanent": false }
+  ]
+}

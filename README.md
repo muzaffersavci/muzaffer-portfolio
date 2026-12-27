@@ -10,22 +10,14 @@ Bu portfolyo sitesi, modern bir frontend geliştiricisinin ihtiyaç duyacağı g
 
 ### Öne Çıkan Özellikler
 
-*   **⚡ Modern Teknoloji Yığını:** React ve Vite ile ışık hızında performans.
-*   **🎨 Şık Tasarım:** Tailwind CSS ile hazırlanmış, tamamen özelleştirilebilir ve responsive (mobil uyumlu) bir arayüz.
-*   **🌙 Aydınlık/Karanlık Mod:** Göz yormayan bir deneyim için tema desteği (ThemeContext ile yönetiliyor).
-*   **🌍 Çoklu Dil Desteği:** Türkçe ve İngilizce dil seçenekleri ile global erişilebilirlik.
-*   **📱 Mobil Öncelikli:** Her cihazda kusursuz görünen bir yapı.
-*   **✨ Etkileşimli Bileşenler:** Hero bölümü, yetenek barları ve proje kartları gibi dinamik bileşenler.
+*   **Çalışan projeler:** Yol bulma ve süreç zamanlama algoritmaları ile dijital saat sayfanın içinde çalışır.
+*   **Gezi haritası:** Gezilen ülkeler gerçek coğrafi veriyle çizilir.
+*   **Aydınlık/karanlık mod** ve **Türkçe/İngilizce** dil desteği.
+*   **Mobil uyumlu** tek sayfa yapı.
 
 ## 🛠️ Kullanılan Teknolojiler
 
-Projenin temelinde şu teknolojiler yatıyor:
-
-*   **[React](https://reactjs.org/)** - Kullanıcı arayüzü oluşturmak için.
-*   **[Vite](https://vitejs.dev/)** - Hızlı geliştirme ve build süreçleri için.
-*   **[Tailwind CSS](https://tailwindcss.com/)** - Hızlı ve esnek stillendirme için.
-*   **[React Router](https://reactrouter.com/)** - Sayfa yönlendirmeleri için.
-*   **[React Icons](https://react-icons.github.io/react-icons/)** - İkon seti için.
+React, Vite ve sade CSS. Harita verisi `d3-geo` ve `world-atlas` ile önceden üretilir.
 
 ## 🏁 Kurulum ve Çalıştırma
 
@@ -52,10 +44,11 @@ Projeyi kendi bilgisayarınızda çalıştırmak isterseniz, aşağıdaki adıml
 
 ## 📂 Proje Yapısı
 
-*   `src/components`: Tekrar kullanılabilir tüm UI bileşenleri (Navbar, Hero, Footer vb.).
-*   `src/context`: Global state yönetimi (Tema vb.).
-*   `src/data`: Dil dosyaları ve sabit veriler.
-*   `src/pages`: Ana sayfa ve diğer sayfa yapıları.
+*   `src/data/content.js`: Sitedeki bütün metinler (TR ve EN) ve bağlantılar. Güncellemeler için genelde yalnızca bu dosya yeter.
+*   `src/components`: Cümle çizimi, canlı proje örnekleri, çizimler ve gezi haritası.
+*   `src/lib.js`: Yol bulma ve zamanlama algoritmaları.
+*   `scripts/build-map.mjs`: Gezi haritasını üretir. Yeni ülke eklemek için burayı ve `content.js` dosyasını güncelleyip `node scripts/build-map.mjs` çalıştır.
+*   `public/cv.pdf`: İndirilen CV.
 
 ---
 
