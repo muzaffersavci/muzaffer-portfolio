@@ -47,11 +47,11 @@ const tr = {
     ],
   },
   proj: {
-    title: 'Projeler', lead: 'Aşağıdakilerin bir kısmı sayfanın içinde çalışıyor. Bunlar proje konularının bu site için yazılmış küçük örnekleri.',
-    foot: { h: 'Futbol sahası yol analizi', tag: 'Algoritma Analizi', p: 'Top rakiplerden kaçarak kaleye ulaşıyor. A*, Dijkstra, BFS ve Gradyan İnişi’ni yol ve süre açısından karşılaştırdım.', hint: 'Rakip eklemek ya da kaldırmak için sahaya dokun.', shuffle: 'Rakipleri karıştır', seen: 'taranan kare', cost: 'yol maliyeti', stuck: 'Takıldı, kaleye ulaşamadı', none: 'Kaleye yol yok', field: 'Futbol sahası ızgarası', gd: 'Gradyan İnişi' },
+    title: 'Projeler', lead: 'Yapay zekadan algoritmalara, veritabanından Assembly’ye.', prev: 'Önceki projeler', next: 'Sonraki projeler',
+    foot: { h: 'Futbol sahası yol analizi', tag: 'Algoritma Analizi', p: 'Top rakiplerden kaçarak kaleye ulaşıyor. A*, Dijkstra, BFS ve Gradyan İnişi’ni yol ve süre açısından karşılaştırdım.' },
     alaz: { h: 'ALAZ yangın müdahale sistemi', tag: 'Tech Istanbul birincilik ödülü', p: 'Orman yangınlarına yapay zeka destekli drone filosuyla erken müdahale eden sistemi ekip olarak tasarladık. Tech Istanbul İnovasyon Kampı’nda birinci olduk.' },
-    mood: { h: 'Moodify', tag: 'Python, BERT, PyTorch, Gradio', p: 'Türkçe metnin duygusunu BERT ile çözüp ruh haline uygun müzik öneriyor. “Fena değil” gibi ifadeleri bağlamıyla yorumluyor.', moods: ['Sakin', 'Neşeli', 'Hüzünlü'], link: 'Uygulamayı aç' },
-    os: { h: 'İşletim sistemleri algoritma analizi', tag: 'C++', p: 'SJF ve Round Robin zamanlamasını bekleme ve tamamlanma süreleriyle karşılaştıran bir analiz aracı.', wait: 'ort. bekleme', turn: 'ort. tamamlanma', again: 'Yeni süreçler üret', quantum: 'Round Robin zaman dilimi 2 birim' },
+    mood: { h: 'Moodify', tag: 'Python, BERT, PyTorch, Gradio', p: 'Türkçe metnin duygusunu BERT ile çözüp ruh haline uygun müzik öneriyor. “Fena değil” gibi ifadeleri bağlamıyla yorumluyor.', link: 'Uygulamayı aç' },
+    os: { h: 'İşletim sistemleri algoritma analizi', tag: 'C++', p: 'SJF ve Round Robin zamanlamasını bekleme ve tamamlanma süreleriyle karşılaştıran bir analiz aracı.', wait: 'Ortalama bekleme' },
     clock: { h: 'Dijital sistem saati', tag: 'Assembly', p: 'Tarih, saat, dakika ve saniyeyi gerçek zamanlı gösteren, Assembly ile yazılmış bir saat.' },
     db: { h: 'RumeliCare klinik veritabanı', tag: 'MySQL, ER tasarımı', p: 'Klinik yönetimi için ER diyagramları, ilişkisel tablolar ve kapsamlı SQL sorguları.', t: ['Hasta', 'Randevu', 'Doktor', 'Reçete'], note: 'Temsili şema' },
     web: { h: 'Web sitesi altyapısı', tag: 'React, HTML, CSS, SQL', p: 'Okul projesi: sayfa yapısı, veritabanı bağlantısı ve temel işlevleriyle uçtan uca bir web sitesi.', t: ['Sayfalar', 'İşlevler', 'Veritabanı'] },
@@ -81,8 +81,8 @@ const tr = {
     places: [['nl', 'Hollanda', ''], ['be', 'Belçika', ''], ['fr', 'Fransa', ''], ['gb', 'İngiltere', 'Londra'], ['mk', 'Kuzey Makedonya', 'Üsküp'], ['eg', 'Mısır', '']],
   },
   about: {
-    title: 'Ekranın dışında', alt: 'Muzaffer Savcıoğlu, smokinle açık havada',
-    p: ['2005’te İstanbul’da doğdum. Teknolojiye olan merakım beni mühendisliğe getirdi; hedefim, LLM tabanlı özellikleri geliştirip değerlendirerek canlıya alan bir yapay zeka mühendisi olarak büyümek.', 'Disiplinimi spora, yaratıcılığımı müziğe borçluyum. Gitar, piyano ve bağlama çalıyorum; sporu hem yapıyor hem izliyorum.'],
+    title: 'Ekranın dışında', alt: 'Muzaffer Savcıoğlu Londra’da, arkasında Big Ben',
+    p: ['2005’te İstanbul’da doğdum. Teknolojiye olan merakım beni mühendisliğe getirdi; hedefim, LLM tabanlı özellikleri geliştirip değerlendirerek canlıya alan bir yapay zeka mühendisi olarak büyümek.', 'Butik pastanemiz Fırından Sanata’nın teknoloji tarafıyla ben ilgileniyorum.', 'Disiplinimi spora, yaratıcılığımı müziğe borçluyum. Gitar, piyano ve bağlama çalıyorum; sporu hem yapıyor hem izliyorum.'],
   },
   contact: { title: 'Birlikte bir şey yapalım', p: 'Bir proje, iş fırsatı ya da soru için yazabilirsin.', copy: 'Adresi kopyala', copied: 'Kopyalandı', cv: 'CV’yi indir (PDF)', place: 'İstanbul, Türkiye' },
 }
@@ -119,11 +119,11 @@ const en = {
     ],
   },
   proj: {
-    title: 'Projects', lead: 'Some of these run right here on the page. They are small examples of each project’s subject, written for this site.',
-    foot: { h: 'Football pitch pathfinding', tag: 'Algorithm Analysis', p: 'The ball reaches the goal while avoiding opponents. I compared A*, Dijkstra, BFS and Gradient Descent on path and time.', hint: 'Tap the pitch to add or remove opponents.', shuffle: 'Shuffle opponents', seen: 'squares explored', cost: 'path cost', stuck: 'Got stuck before the goal', none: 'No path to the goal', field: 'Football pitch grid', gd: 'Gradient Descent' },
+    title: 'Projects', lead: 'From AI to algorithms, from databases to Assembly.', prev: 'Previous projects', next: 'Next projects',
+    foot: { h: 'Football pitch pathfinding', tag: 'Algorithm Analysis', p: 'The ball reaches the goal while avoiding opponents. I compared A*, Dijkstra, BFS and Gradient Descent on path and time.' },
     alaz: { h: 'ALAZ fire response system', tag: 'First prize, Tech Istanbul', p: 'As a team we designed a system that responds early to forest fires with an AI-supported drone fleet. It won first prize at the Tech Istanbul Innovation Camp.' },
-    mood: { h: 'Moodify', tag: 'Python, BERT, PyTorch, Gradio', p: 'Reads the emotion in Turkish text with BERT and suggests music to match. It understands phrases like “fena değil” (not bad) in context.', moods: ['Calm', 'Cheerful', 'Sad'], link: 'Open the app' },
-    os: { h: 'Operating systems algorithm analysis', tag: 'C++', p: 'An analysis tool comparing SJF and Round Robin scheduling by waiting and turnaround time.', wait: 'avg. waiting', turn: 'avg. turnaround', again: 'Generate new processes', quantum: 'Round Robin time slice: 2 units' },
+    mood: { h: 'Moodify', tag: 'Python, BERT, PyTorch, Gradio', p: 'Reads the emotion in Turkish text with BERT and suggests music to match. It understands phrases like “fena değil” (not bad) in context.', link: 'Open the app' },
+    os: { h: 'Operating systems algorithm analysis', tag: 'C++', p: 'An analysis tool comparing SJF and Round Robin scheduling by waiting and turnaround time.', wait: 'Average wait' },
     clock: { h: 'Digital system clock', tag: 'Assembly', p: 'A clock written in Assembly that shows the date, hours, minutes and seconds in real time.' },
     db: { h: 'RumeliCare clinic database', tag: 'MySQL, ER design', p: 'ER diagrams, relational tables and extensive SQL queries for running a clinic.', t: ['Patient', 'Visit', 'Doctor', 'Prescription'], note: 'Illustrative schema' },
     web: { h: 'Website infrastructure', tag: 'React, HTML, CSS, SQL', p: 'A school project: a website built end to end, with page structure, database connection and core functions.', t: ['Pages', 'Functions', 'Database'] },
@@ -153,8 +153,8 @@ const en = {
     places: [['nl', 'Netherlands', ''], ['be', 'Belgium', ''], ['fr', 'France', ''], ['gb', 'England', 'London'], ['mk', 'North Macedonia', 'Skopje'], ['eg', 'Egypt', '']],
   },
   about: {
-    title: 'Away from the screen', alt: 'Muzaffer Savcıoğlu outdoors in a tuxedo',
-    p: ['I was born in Istanbul in 2005. Curiosity about technology brought me to engineering, and my goal is to grow as an AI engineer who builds, evaluates and ships LLM-based features.', 'I owe my discipline to sport and my creativity to music. I play guitar, piano and bağlama, and I both play and follow sports.'],
+    title: 'Away from the screen', alt: 'Muzaffer Savcıoğlu in London, with Big Ben behind',
+    p: ['I was born in Istanbul in 2005. Curiosity about technology brought me to engineering, and my goal is to grow as an AI engineer who builds, evaluates and ships LLM-based features.', 'I also look after the technology side of our boutique patisserie, Fırından Sanata.', 'I owe my discipline to sport and my creativity to music. I play guitar, piano and bağlama, and I both play and follow sports.'],
   },
   contact: { title: 'Let’s build something', p: 'Write to me about a project, a job or a question.', copy: 'Copy address', copied: 'Copied', cv: 'Download CV (PDF, Turkish)', place: 'Istanbul, Türkiye' },
 }

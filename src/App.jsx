@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { content, links } from './data/content'
 import SentenceFigure from './components/SentenceFigure'
 import TravelMap from './components/TravelMap'
-import { Clock, Football, Mood, Scheduler } from './components/Demos'
+import { Clock, Football, Mood, Scheduler } from './components/Visuals'
 import { Alaz, Schema } from './components/Art'
 
 const read = (k) => { try { return localStorage.getItem(k) } catch { return null } }
 const save = (k, v) => { try { localStorage.setItem(k, v) } catch { /* depolama kapalı */ } }
 const Out = (p) => <a target="_blank" rel="noreferrer" {...p} />
+const Arrow = ({ flip }) => <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style={flip && { transform: 'scaleX(-1)' }}><path d="M4 12H19M12.5 5.5L19 12L12.5 18.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 const Flow = ({ steps }) => <ol className="flow">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
 
 function Header({ t, lang, setLang }) {
@@ -51,6 +52,38 @@ const Card = ({ id, c, children, after }) => (
   </article>
 )
 
+function Projects({ p, lang }) {
+  const track = useRef(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const update = () => {
+    const el = track.current
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 })
+  }
+  const move = (dir) => {
+    const el = track.current
+    const step = el.children[1].offsetLeft - el.children[0].offsetLeft
+    el.scrollBy({ left: dir * step * Math.max(1, Math.floor(el.clientWidth / step) - 1) })
+  }
+  return <>
+    <div className="head">
+      <h2>{p.title}</h2>
+      <div className="nav"><p>{p.lead}</p>
+        <button disabled={edge.start} onClick={() => move(-1)} aria-label={p.prev}><Arrow flip /></button>
+        <button disabled={edge.end} onClick={() => move(1)} aria-label={p.next}><Arrow /></button>
+      </div>
+    </div>
+    <div className="track" ref={track} onScroll={update} tabIndex="0" role="region" aria-label={p.title}>
+      <Card id="c-alaz" c={p.alaz}><Alaz /></Card>
+      <Card id="c-mood" c={p.mood} after={<Out href={links.moodify}>{p.mood.link}</Out>}><Mood /></Card>
+      <Card id="c-foot" c={p.foot}><Football /></Card>
+      <Card id="c-db" c={p.db} after={<small>{p.db.note}</small>}><Schema t={p.db} /></Card>
+      <Card id="c-os" c={p.os}><Scheduler t={p.os} lang={lang} /></Card>
+      <Card id="c-clock" c={p.clock}><Clock label={p.clock.h} /></Card>
+      <Card id="c-web" c={p.web}><Flow steps={p.web.t} /></Card>
+    </div>
+  </>
+}
+
 export default function App() {
   const [lang, setLang] = useState(() => (read('lang') === 'en' ? 'en' : 'tr'))
   const t = content[lang], p = t.proj, s = t.skills
@@ -89,17 +122,8 @@ export default function App() {
           <Out href={links.yanitliyor} className="shot"><img src="/yanitliyor.webp" width="1800" height="1190" alt={t.yan.alt} loading="lazy" /></Out>
         </section>
 
-        <section className="band">
-          <div className="head"><h2>{p.title}</h2><p>{p.lead}</p></div>
-          <div className="grid">
-            <Card id="c-foot" c={p.foot}><Football t={p.foot} /></Card>
-            <Card id="c-alaz" c={p.alaz}><Alaz /></Card>
-            <Card id="c-mood" c={p.mood} after={<Out href={links.moodify}>{p.mood.link}</Out>}><Mood t={p.mood} /></Card>
-            <Card id="c-os" c={p.os}><Scheduler t={p.os} lang={lang} /></Card>
-            <Card id="c-clock" c={p.clock}><Clock label={p.clock.h} /></Card>
-            <Card id="c-db" c={p.db} after={<small>{p.db.note}</small>}><Schema t={p.db} /></Card>
-            <Card id="c-web" c={p.web}><Flow steps={p.web.t} /></Card>
-          </div>
+        <section className="band work">
+          <Projects p={p} lang={lang} />
         </section>
 
         <section className="band tint exp" id="deneyim">
@@ -133,7 +157,7 @@ export default function App() {
         <section className="band sea" id="geziler"><TravelMap t={t.travel} /></section>
 
         <section className="band about" id="hakkimda">
-          <img src="/boydan-foto.jpg" width="364" height="485" alt={t.about.alt} loading="lazy" />
+          <img src="/londra.webp" width="1100" height="1467" alt={t.about.alt} loading="lazy" />
           <div><h2>{t.about.title}</h2>{t.about.p.map((x) => <p key={x}>{x}</p>)}</div>
         </section>
       </main>

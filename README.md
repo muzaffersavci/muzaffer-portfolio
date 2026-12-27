@@ -10,7 +10,7 @@ Bu portfolyo sitesi, modern bir frontend geliştiricisinin ihtiyaç duyacağı g
 
 ### Öne Çıkan Özellikler
 
-*   **Çalışan projeler:** Yol bulma ve süreç zamanlama algoritmaları ile dijital saat sayfanın içinde çalışır.
+*   **Proje galerisi:** Her proje kendi çizimiyle, yana kaydırılan bir galeride.
 *   **Gezi haritası:** Gezilen ülkeler gerçek coğrafi veriyle çizilir.
 *   **Aydınlık/karanlık mod** ve **Türkçe/İngilizce** dil desteği.
 *   **Mobil uyumlu** tek sayfa yapı.
@@ -45,8 +45,7 @@ Projeyi kendi bilgisayarınızda çalıştırmak isterseniz, aşağıdaki adıml
 ## 📂 Proje Yapısı
 
 *   `src/data/content.js`: Sitedeki bütün metinler (TR ve EN) ve bağlantılar. Güncellemeler için genelde yalnızca bu dosya yeter.
-*   `src/components`: Cümle çizimi, canlı proje örnekleri, çizimler ve gezi haritası.
-*   `src/lib.js`: Yol bulma ve zamanlama algoritmaları.
+*   `src/components`: Cümle çizimi, proje çizimleri ve gezi haritası.
 *   `scripts/build-map.mjs`: Gezi haritasını üretir. Yeni ülke eklemek için burayı ve `content.js` dosyasını güncelleyip `node scripts/build-map.mjs` çalıştır.
 *   `public/cv.pdf`: İndirilen CV.
 
